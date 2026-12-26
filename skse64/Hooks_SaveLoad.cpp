@@ -31,7 +31,7 @@ void BGSSaveLoadManager::SaveGame_Hook(UInt64 *unk0)
 #endif
 }
 
-bool BGSSaveLoadManager::LoadGame_Hook(UInt64 *unk0, UInt32 unk1, UInt32 unk2, void *unk3)
+bool BGSSaveLoadManager::LoadGame_Hook(UInt64 *unk0, UInt32 unk1, UInt32 unk2, void *unk3, UInt8 unk4)
 {
 	const char *saveName = reinterpret_cast<const char *>(unk0[0xBB0 / 8]); 
 
@@ -47,7 +47,7 @@ bool BGSSaveLoadManager::LoadGame_Hook(UInt64 *unk0, UInt32 unk1, UInt32 unk2, v
 
 	Serialization::SetSaveName(saveName);
 	PluginManager::Dispatch_Message(0, SKSEMessagingInterface::kMessage_PreLoadGame, (void*)saveName, strlen(saveName), NULL);
-	bool result = CALL_MEMBER_FN(this, LoadGame_HookTarget)(unk0, unk1, unk2, unk3);
+	bool result = CALL_MEMBER_FN(this, LoadGame_HookTarget)(unk0, unk1, unk2, unk3, unk4);
 	PluginManager::Dispatch_Message(0, SKSEMessagingInterface::kMessage_PostLoadGame, (void*)result, 1, NULL);
 	Serialization::SetSaveName(NULL);
 

@@ -1,5 +1,6 @@
 2.3.2
 - fix extremely rare bug when UI::InvokeString/ModEvent is delayed, then saved while still delayed
+- fix another rare bug that could cause a misleading dialog box on loading saves after removing/reordering plugins (would usually 'fix' itself after restarting the game, thanks WraithFallen for the report)
 
 2.3.1
 - fix PlayerCharacter functions
